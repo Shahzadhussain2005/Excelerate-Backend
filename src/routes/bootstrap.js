@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "../db/index.js";
 import {
   subjects,
@@ -19,6 +19,7 @@ import {
   classShares,
   classQuestionStats,
   studentDetails,
+  coachMessages,
   users
 } from "../db/schema.js";
 import { ok } from "../lib/response.js";
@@ -72,12 +73,13 @@ bootstrap.get("/", optionalAuth, async (c) => {
     const rows = discussionRows.filter((r) => r.questionId === questionId);
     const roots = rows.filter((r) => !r.parentId);
     QUESTION_DISCUSSION[questionId] = roots.map((root) => ({
+      id: root.id,
       author: root.authorName,
       text: root.text,
       time: root.timeLabel,
       replies: rows
         .filter((r) => r.parentId === root.id)
-        .map((r) => ({ author: r.authorName, text: r.text, time: r.timeLabel }))
+        .map((r) => ({ id: r.id, author: r.authorName, text: r.text, time: r.timeLabel }))
     }));
   }
 
@@ -125,12 +127,13 @@ bootstrap.get("/", optionalAuth, async (c) => {
     const postComments = comments.filter((c) => c.postId === post.id);
     const roots = postComments.filter((c) => !c.parentId);
     const commentList = roots.map((root) => ({
+      id: root.id,
       author: root.authorName,
       text: root.text,
       time: root.timeLabel,
       replies: postComments
         .filter((c) => c.parentId === root.id)
-        .map((r) => ({ author: r.authorName, text: r.text, time: r.timeLabel }))
+        .map((r) => ({ id: r.id, author: r.authorName, text: r.text, time: r.timeLabel }))
     }));
     return {
       id: post.id,
@@ -235,6 +238,22 @@ bootstrap.get("/", optionalAuth, async (c) => {
     PROFILES[user.role] = { name: user.name, email: user.email, initials: user.initials };
   }
 
+  let ASSISTANT_MESSAGES = [];
+  if (user) {
+    const msgRows = await db
+      .select()
+      .from(coachMessages)
+      .where(eq(coachMessages.userId, user.id))
+      .orderBy(asc(coachMessages.createdAt));
+    ASSISTANT_MESSAGES = msgRows.map((m) => ({
+      id: m.id,
+      from: m.role === "assistant" ? "assistant" : "user",
+      text: m.text,
+      questionId: m.questionId || undefined,
+      file: m.fileName || undefined
+    }));
+  }
+
   return ok({
     user: user || null,
     SUBJECTS,
@@ -245,7 +264,7 @@ bootstrap.get("/", optionalAuth, async (c) => {
     WALKTHROUGHS,
     ATTEMPTS,
     REVIEW_ITEMS,
-    ASSISTANT_MESSAGES: [],
+    ASSISTANT_MESSAGES,
     ASSISTANT_PROMPTS,
     CODE_WORKSPACES,
     COMMUNITY_POSTS,

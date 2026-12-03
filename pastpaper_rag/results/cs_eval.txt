@@ -1,0 +1,30 @@
+[embed] fastembed BAAI/bge-small-en-v1.5 threads=12
+   1  two's complement
+   2  convert binary to hexadecimal
+   2  binary coded decimal
+   2  overflow error in binary addition
+   1  referential integrity
+   1  third normal form
+   1  SQL delete records
+   1  SQL count with where
+   1  ER diagram
+   3  logic circuit from expression
+   1  truth table to logic expression
+   2  logical shift instruction
+   2  XOR instruction accumulator
+   3  operating system hardware management
+   1  library routines benefit
+   1  IDE features
+   1  CIR register role
+   2  multi-core drawbacks
+   1  DRAM vs SRAM
+   1  static and public IP address
+   1  how a browser uses a URL
+   4  bitmap file size calculation
+   1  run length encoding
+None  pharming
+None  AI homework social impact
+   1  monitoring system vs control system
+   2  3D printer
+   2  buffer
+SUMMARY queries=28 hit@1=0.54 hit@3=0.89 hit@5=0.93 MRR=0.71

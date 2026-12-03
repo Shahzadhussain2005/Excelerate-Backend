@@ -22,6 +22,18 @@ JUNK_RE = re.compile(
 )
 DOTS_RE = re.compile(r"\.{4,}")
 MARKS_RE = re.compile(r"^\[(\d{1,2})\]$")
+# Some QP pages (notably 9618 O/N 2025) make find_tables() merge the barcode,
+# margin text and the first question into one full-page "table". Those are not
+# real tables; treating them as tables hides the question number and labels.
+TABLE_JUNK_RE = re.compile(r"\*\s?\d{6,}\s?\*|DO NOT WRITE IN THIS MARGIN|\bDFD\b")
+
+
+def junk_table(table) -> bool:
+    try:
+        cells = [clean_cell(c) for row in table.extract() for c in row if c]
+    except Exception:
+        return False
+    return bool(TABLE_JUNK_RE.search(" ".join(cells)))
 
 
 @dataclass
@@ -113,6 +125,11 @@ def page_content(page: pymupdf.Page, page_no: int, tables=None, clip=None,
     """Ordered content lines of a page, with tables replaced by markdown pseudo-lines."""
     if tables is None:
         tables = page.find_tables().tables
+    tables = [t for t in tables if not junk_table(t)]
+    # In question papers a table that starts inside the header band is the
+    # barcode/page-number furniture merged with the first question, not a table.
+    if header_cut > 0:
+        tables = [t for t in tables if t.bbox[1] >= header_cut]
     tboxes = [tuple(t.bbox) for t in tables]
     out: list[Line] = []
     items = raw_lines(page, clip, header_cut, footer_cut)

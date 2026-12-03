@@ -1,0 +1,27 @@
+{
+  "generated": "2026-12-03",
+  "papers": [
+    {"subject": "cs", "paper_key": "9618_mj_2024_11", "label": "9618/11 May/June 2024", "parts": 25},
+    {"subject": "cs", "paper_key": "9618_mj_2024_22", "label": "9618/22 May/June 2024", "parts": 22},
+    {"subject": "cs", "paper_key": "9618_on_2025_11", "label": "9618/11 Oct/Nov 2025 (eval gold)", "parts": 34},
+    {"subject": "physics", "paper_key": "9702_mj_2024_22", "label": "9702/22 May/June 2024", "parts": 27}
+  ],
+  "totals": {"papers": 4, "parts": 108, "cs_parts": 81, "physics_parts": 27},
+  "retrievers": {
+    "cs": {
+      "bm25_only":   {"queries": 28, "hit@1": 0.50, "hit@3": 0.86, "hit@5": 0.89, "mrr": 0.66},
+      "bm25_dense":  {"queries": 28, "hit@1": 0.54, "hit@3": 0.89, "hit@5": 0.93, "mrr": 0.71}
+    },
+    "physics": {
+      "bm25_only":   {"queries": 14, "hit@1": 0.79, "hit@3": 1.00, "hit@5": 1.00, "mrr": 0.87},
+      "bm25_dense":  {"queries": 14, "hit@1": 0.86, "hit@3": 1.00, "hit@5": 1.00, "mrr": 0.92}
+    }
+  },
+  "models": {"dense": "BAAI/bge-small-en-v1.5 via fastembed", "bm25": "rank_bm25 BM25Okapi"},
+  "notes": [
+    "Part-level metrics; the correct part must appear in the top-k retrieved leaves.",
+    "CS gold queries are hand-written; physics gold queries derive from the paper wording.",
+    "Two CS queries (pharming, AI homework social impact) hit the correct question but the merged Q8 record has no per-part id.",
+    "Physics 9702/42 was excluded (PyMuPDF parse error and question-number splitting)."
+  ]
+}

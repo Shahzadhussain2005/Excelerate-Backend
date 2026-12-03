@@ -15,6 +15,8 @@ from .pdfutil import page_content, crop_png, clean_cell
 
 ID_RE = re.compile(r"^\d{1,2}(\([a-z]+\))*$")
 HEADER_WORDS = ("question", "answer", "marks", "guidance")
+# Physics mark schemes use one code per mark (C1/A1/B1/M1); CS uses plain totals.
+MARK_CODE_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,3}\d{1,2}(?![A-Za-z0-9])")
 
 
 def _upright(page):
@@ -94,6 +96,10 @@ def _parse_marks(txt: str):
     txt = clean_cell(txt)
     if not txt:
         return None
+    # Physics: "C1 A1 B1" is three marks, one per award code.
+    codes = MARK_CODE_RE.findall(txt)
+    if codes:
+        return len(codes)
     if txt.isdigit() and len(txt) <= 2:
         return int(txt)
     nums = re.findall(r"(?<!\d)\d{1,2}(?!\d)", txt)
@@ -168,6 +174,8 @@ def parse_ms(pdf_path: Path, key: str, img_dir: Path, dpi: int = 130) -> dict[st
                 elif not qid and last and (text or marks is not None):
                     if text and text not in recs[last]["ms_text"]:
                         recs[last]["ms_text"] += "\n" + text
-                    if marks is not None:
-                        recs[last]["marks"] = (recs[last]["marks"] or 0) + marks
+                    # Continuation rows repeat the award codes already counted on
+                    # the question row; only fill the total when it is still empty.
+                    if marks is not None and recs[last]["marks"] is None:
+                        recs[last]["marks"] = marks
     return recs

@@ -38,7 +38,7 @@ excelerate-backend/
 
 - Node.js 18+
 - Python 3.10+ (for RAG sidecar). Prefer the existing venv at `../pastpaper_rag/.venv`
-- Frontend repo at `../excelerate` (needed only for `db:seed`, which reads `src/data.js`)
+- Frontend repo at `../frontend` (needed for `db:seed`, which reads `src/data.js`)
 - Indexed past-paper data under Desktop `pastpaper_rag/data` (linked via junction)
 
 ## Local setup
@@ -65,6 +65,27 @@ RAG sidecar: `http://127.0.0.1:8790`
 | `student@excelerate.app` | `password123` | student |
 | `teacher@excelerate.app` | `password123` | teacher |
 | `reviewer@excelerate.app` | `password123` | reviewer |
+
+### Environment profiles
+
+`.env` is the file dotenv loads. Profiles are provided:
+
+| File | Use |
+|------|-----|
+| `.env.dev` | Local LibSQL, localhost CORS, RAG sidecar on `:8790` |
+| `.env.prod` | Turso/Vercel placeholders (DB URL, token, JWT secret, origins) |
+| `.env.test` | Isolated `test.db` on port `8788` |
+| `.env.example` | Tracked template |
+
+Copy the profile you want onto `.env`. `.env.*` is gitignored; `.env.example` is
+tracked. The RAG sidecar has matching profiles in `pastpaper_rag/.env*`.
+
+### RAG retrieval trial
+
+`pastpaper_rag/RESULTS.md` documents a four-paper trial: 108 parsed parts, hybrid
+BM25 + dense retrieval, per-query metrics (part-level hit@3 0.89 for CS, 1.00 for
+physics), example queries and the parser fixes made along the way. Start the
+sidecar with `npm run rag:dev`; the API proxies it under `/api/rag/*`.
 
 ## Environment variables
 

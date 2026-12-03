@@ -1,14 +1,20 @@
-"""Retrieval sanity check: hit@1 / hit@3 / hit@5 / MRR over eval_queries.json (at PART level)."""
+"""Retrieval sanity check: hit@1 / hit@3 / hit@5 / MRR over a queries JSON file (at PART level).
+
+  python eval.py                                    # eval_queries.json (CS)
+  python eval.py --queries eval_physics.json        # any subject's gold file
+"""
+import argparse
 import json
-import sys
+from pathlib import Path
 
 import config
 from rag.search import Searcher
 
 
-def main(**kw):
+def main(path=None, **kw):
     s = Searcher(**kw)
-    qs = json.loads((config.ROOT / "eval_queries.json").read_text())["queries"]
+    qs_path = Path(path) if path else (config.ROOT / "eval_queries.json")
+    qs = json.loads(qs_path.read_text(encoding="utf-8"))["queries"]
     ranks, misses = [], []
     for q, gold in qs.items():
         flat = [r["id"] for r, _ in s.search_leaves(q, top_leaves=10)]   # part-level ranking
@@ -25,4 +31,9 @@ def main(**kw):
 
 
 if __name__ == "__main__":
-    main(use_dense="--no-dense" not in sys.argv, use_reranker="--rerank" in sys.argv)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--queries", help="JSON file with a 'queries' map (default: eval_queries.json)")
+    ap.add_argument("--no-dense", action="store_true")
+    ap.add_argument("--rerank", action="store_true")
+    args = ap.parse_args()
+    main(args.queries, use_dense=not args.no_dense, use_reranker=args.rerank)

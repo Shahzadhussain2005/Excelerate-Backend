@@ -38,13 +38,21 @@ async function cannedReply(userId, text, questionId) {
 
   if (lower.includes("roadmap") || lower.includes("revise") || lower.includes("plan")) {
     if (!weak.length) {
-      return "Start with one past-paper question from each subject this week. After you submit, note which mark-scheme points you missed and retry those topics.";
+      return "Start with one past-paper question from each subject this week. After you submit, note which mark-scheme points you missed and retry those topics. This is a sample plan for the prototype.";
     }
-    const lines = weak.map(
-      (item, index) =>
-        `${index + 1}. ${item.topic.name} (${item.percent}%) — practise 2–3 questions, then check the mark scheme.`
-    );
-    return `Here is a short revision roadmap based on your attempts:\n${lines.join("\n")}\nFinish the week with a mixed set from your weakest topic.`;
+    const lines = ["Here is a two-week plan based on your lowest marks:"];
+    weak.forEach((item, index) => {
+      lines.push(
+        `${index + 1}. ${item.topic.name} — ${
+          index === 0
+            ? "two short practice attempts."
+            : "one past paper question, then check the mark scheme."
+        }`
+      );
+    });
+    lines.push("Finish the week with a mixed set from your weakest topic.");
+    lines.push("This is a sample plan for the prototype.");
+    return lines.join("\n");
   }
 
   if (questionId) {
