@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.db
+*.db-journal
+.vercel/
+.DS_Store
+npm-debug.log*
+local.db
+pastpaper_rag/.venv/
+pastpaper_rag/**/__pycache__/
+pastpaper_rag/**/*.pyc
+# data is a Windows junction to Desktop/pastpaper_rag/data — do not commit binaries
+pastpaper_rag/data/

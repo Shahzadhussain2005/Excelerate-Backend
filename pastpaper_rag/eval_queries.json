@@ -1,0 +1,33 @@
+{
+  "_note": "Add your own: query -> list of part ids that SHOULD be retrieved. Ids are '<paper_key>_<qid>'. Run: python eval.py",
+  "queries": {
+    "two's complement": ["9618_on_2025_11_1(a)(iii)"],
+    "convert binary to hexadecimal": ["9618_on_2025_11_1(a)(i)"],
+    "binary coded decimal": ["9618_on_2025_11_1(a)(ii)"],
+    "overflow error in binary addition": ["9618_on_2025_11_1(b)(ii)"],
+    "referential integrity": ["9618_on_2025_11_2(d)"],
+    "third normal form": ["9618_on_2025_11_2(b)"],
+    "SQL delete records": ["9618_on_2025_11_2(c)(i)"],
+    "SQL count with where": ["9618_on_2025_11_2(c)(ii)"],
+    "ER diagram": ["9618_on_2025_11_2(a)"],
+    "logic circuit from expression": ["9618_on_2025_11_3(a)"],
+    "truth table to logic expression": ["9618_on_2025_11_3(b)"],
+    "logical shift instruction": ["9618_on_2025_11_4(a)"],
+    "XOR instruction accumulator": ["9618_on_2025_11_4(b)"],
+    "operating system hardware management": ["9618_on_2025_11_5(a)(i)"],
+    "library routines benefit": ["9618_on_2025_11_5(b)(i)"],
+    "IDE features": ["9618_on_2025_11_5(c)"],
+    "CIR register role": ["9618_on_2025_11_6(a)"],
+    "multi-core drawbacks": ["9618_on_2025_11_6(b)"],
+    "DRAM vs SRAM": ["9618_on_2025_11_6(c)"],
+    "static and public IP address": ["9618_on_2025_11_7(a)"],
+    "how a browser uses a URL": ["9618_on_2025_11_7(c)"],
+    "bitmap file size calculation": ["9618_on_2025_11_7(d)(i)"],
+    "run length encoding": ["9618_on_2025_11_7(d)(iii)"],
+    "pharming": ["9618_on_2025_11_8(a)"],
+    "AI homework social impact": ["9618_on_2025_11_8(c)"],
+    "monitoring system vs control system": ["9618_on_2025_11_9"],
+    "3D printer": ["9618_on_2025_11_10(a)"],
+    "buffer": ["9618_on_2025_11_10(b)"]
+  }
+}

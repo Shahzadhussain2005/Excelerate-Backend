@@ -1,0 +1,30 @@
+{
+  "name": "excelerate-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Excelerate API — CAIE A Level exam practice backend",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:migrate": "node src/db/migrate.js",
+    "db:seed": "node src/db/seed.js",
+    "db:reset": "node src/db/migrate.js && node src/db/seed.js",
+    "rag:install": "node scripts/rag-python.js -m pip install -r pastpaper_rag/requirements.txt fastapi uvicorn[standard]",
+    "rag:dev": "node scripts/rag-python.js -m uvicorn server:app --app-dir pastpaper_rag --host 127.0.0.1 --port 8790",
+    "rag:search": "node scripts/rag-python.js pastpaper_rag/cli.py --subject cs search"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@libsql/client": "^0.14.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.39.3",
+    "hono": "^4.7.2",
+    "jose": "^5.9.6",
+    "zod": "^3.24.2"
+  }
+}
