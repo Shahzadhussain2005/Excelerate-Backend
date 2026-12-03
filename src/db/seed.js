@@ -28,7 +28,7 @@ import { hashPassword, initialsFromName } from "../lib/auth.js";
 import { nowIso } from "../lib/response.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const frontendData = resolve(__dirname, "../../../excelerate/src/data.js");
+const frontendData = resolve(__dirname, "../../../frontend/src/data.js");
 
 function loadMockData() {
   const source = readFileSync(frontendData, "utf8");

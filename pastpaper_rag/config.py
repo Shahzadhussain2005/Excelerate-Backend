@@ -68,6 +68,9 @@ SYLLABUS_TOPICS = Path(os.getenv("SYLLABUS_TOPICS", OUT_DIR / "syllabus_topics.j
 # legacy root file fallback for cs
 if SUBJECT == "cs" and not SYLLABUS_TOPICS.exists() and (ROOT / "syllabus_topics.json").exists():
     SYLLABUS_TOPICS = ROOT / "syllabus_topics.json"
+# physics topic list (hand-built; the CS syllabus file has 9618 ids only)
+if SUBJECT == "physics" and not SYLLABUS_TOPICS.exists() and (ROOT / "syllabus_topics_physics.json").exists():
+    SYLLABUS_TOPICS = ROOT / "syllabus_topics_physics.json"
 
 # bge-small is much faster on CPU; override with EMBED_MODEL=BAAI/bge-base-en-v1.5 if preferred
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")

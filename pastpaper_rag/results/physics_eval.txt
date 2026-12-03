@@ -1,0 +1,16 @@
+[embed] fastembed BAAI/bge-small-en-v1.5 threads=12
+   1  SI base quantity
+   1  intensity of light on a solar panel
+   1  percentage uncertainty in incident power
+   1  efficiency of a solar panel
+   2  terminal velocity of a skydiver
+   1  acceleration from the gradient of a velocity-time graph
+   3  resultant force and acceleration of a falling skydiver
+   1  change in momentum of a skydiver
+   1  charge transferred during a lightning strike
+   1  resistivity of a copper lightning rod
+   1  elastic potential energy stored in a spring
+   1  Kirchhoff's second law
+   1  total number of bright fringes on a screen
+   1  class of particles that includes Q and R
+SUMMARY queries=14 hit@1=0.86 hit@3=1.00 hit@5=1.00 MRR=0.92
