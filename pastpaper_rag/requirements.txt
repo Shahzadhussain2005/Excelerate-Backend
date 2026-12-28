@@ -1,0 +1,13 @@
+pymupdf>=1.24
+rank_bm25>=0.2.2
+numpy
+streamlit
+fastapi>=0.115
+uvicorn[standard]>=0.30
+openai>=1.40
+python-dotenv>=1.0
+fastembed               # dense query encoder against prebuilt embeddings.npy
+# optional but recommended
+sentence-transformers   # alternate dense backend + cross-encoder reranker
+google-genai            # Gemini: question generation (+ optional tagging/expansion)
+anthropic               # legacy tagging / expansion if ANTHROPIC_API_KEY set

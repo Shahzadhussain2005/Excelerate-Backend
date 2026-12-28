@@ -1,0 +1,19 @@
+{
+  "_note": "Gold queries for 9702/22 May/June 2024 (the physics paper staged for the trial). Run: SUBJECT=physics python eval.py --queries eval_physics.json --no-dense",
+  "queries": {
+    "SI base quantity": ["9702_mj_2024_22_1(a)"],
+    "intensity of light on a solar panel": ["9702_mj_2024_22_1(b)(i)"],
+    "percentage uncertainty in incident power": ["9702_mj_2024_22_1(b)(ii)"],
+    "efficiency of a solar panel": ["9702_mj_2024_22_1(b)(iii)"],
+    "terminal velocity of a skydiver": ["9702_mj_2024_22_2(a)(i)"],
+    "acceleration from the gradient of a velocity-time graph": ["9702_mj_2024_22_2(a)(ii)"],
+    "resultant force and acceleration of a falling skydiver": ["9702_mj_2024_22_2(b)"],
+    "change in momentum of a skydiver": ["9702_mj_2024_22_2(c)(ii)"],
+    "charge transferred during a lightning strike": ["9702_mj_2024_22_3(a)"],
+    "resistivity of a copper lightning rod": ["9702_mj_2024_22_3(c)(i)"],
+    "elastic potential energy stored in a spring": ["9702_mj_2024_22_4(a)"],
+    "Kirchhoff's second law": ["9702_mj_2024_22_5(a)"],
+    "total number of bright fringes on a screen": ["9702_mj_2024_22_6(a)"],
+    "class of particles that includes Q and R": ["9702_mj_2024_22_7(a)"]
+  }
+}

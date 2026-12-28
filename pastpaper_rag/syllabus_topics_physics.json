@@ -1,0 +1,156 @@
+{
+  "_note": "9702 Physics topic list for keyword tagging and query expansion. Hand-built for the Excelerate RAG trial; no official syllabus PDF was available in this dataset.",
+  "active_syllabus": "9702_2024",
+  "topics": [
+    {
+      "id": "1",
+      "section": "AS",
+      "name": "Physical quantities and units",
+      "keywords": ["physical quantity", "SI unit", "base unit", "derived unit", "prefix", "homogeneity", "uncertainty", "percentage uncertainty", "scalar", "vector"]
+    },
+    {
+      "id": "2",
+      "section": "AS",
+      "name": "Kinematics",
+      "keywords": ["displacement", "velocity", "acceleration", "distance", "speed", "free fall", "projectile", "terminal velocity", "gradient", "velocity-time", "displacement-time"]
+    },
+    {
+      "id": "3",
+      "section": "AS",
+      "name": "Dynamics",
+      "keywords": ["force", "mass", "momentum", "Newton", "impulse", "collision", "conservation of momentum", "resultant force", "rate of change of momentum"]
+    },
+    {
+      "id": "4",
+      "section": "AS",
+      "name": "Forces, density and pressure",
+      "keywords": ["moment", "torque", "equilibrium", "centre of gravity", "density", "pressure", "upthrust", "Archimedes", "couple", "pivot"]
+    },
+    {
+      "id": "5",
+      "section": "AS",
+      "name": "Work, energy and power",
+      "keywords": ["work", "energy", "kinetic energy", "potential energy", "power", "efficiency", "conservation of energy", "work done"]
+    },
+    {
+      "id": "6",
+      "section": "AS",
+      "name": "Deformation of solids",
+      "keywords": ["stress", "strain", "Young modulus", "Hooke", "elastic", "plastic", "spring constant", "extension", "elastic potential energy"]
+    },
+    {
+      "id": "7",
+      "section": "AS",
+      "name": "Waves",
+      "keywords": ["wave", "wavelength", "frequency", "amplitude", "wave speed", "transverse", "longitudinal", "polarisation", "phase difference"]
+    },
+    {
+      "id": "8",
+      "section": "AS",
+      "name": "Superposition",
+      "keywords": ["superposition", "interference", "stationary wave", "node", "antinode", "diffraction", "diffraction grating", "coherence", "fringe", "two-source"]
+    },
+    {
+      "id": "9",
+      "section": "AS",
+      "name": "Current of electricity",
+      "keywords": ["current", "charge", "potential difference", "resistance", "resistivity", "Ohm", "drift velocity", "electromotive force", "internal resistance"]
+    },
+    {
+      "id": "10",
+      "section": "AS",
+      "name": "D.C. circuits",
+      "keywords": ["series", "parallel", "Kirchhoff", "potential divider", "thermistor", "light-dependent resistor", "ammeter", "voltmeter", "circuit"]
+    },
+    {
+      "id": "11",
+      "section": "AS",
+      "name": "Particle physics",
+      "keywords": ["particle", "quark", "lepton", "hadron", "baryon", "meson", "proton", "neutron", "electron", "neutrino", "antiparticle", "conservation"]
+    },
+    {
+      "id": "12",
+      "section": "A2",
+      "name": "Motion in a circle",
+      "keywords": ["angular speed", "radian", "centripetal", "circular motion", "period", "frequency", "angular displacement"]
+    },
+    {
+      "id": "13",
+      "section": "A2",
+      "name": "Gravitational fields",
+      "keywords": ["gravitational field", "gravitational potential", "orbit", "satellite", "escape velocity", "geostationary", "field strength"]
+    },
+    {
+      "id": "14",
+      "section": "A2",
+      "name": "Temperature",
+      "keywords": ["temperature", "thermal equilibrium", "Celsius", "thermodynamic scale", "absolute zero", "thermistor"]
+    },
+    {
+      "id": "15",
+      "section": "A2",
+      "name": "Ideal gases",
+      "keywords": ["ideal gas", "pressure", "volume", "temperature", "mole", "Avogadro", "kinetic theory", "molecules", "gas law"]
+    },
+    {
+      "id": "16",
+      "section": "A2",
+      "name": "Thermodynamics",
+      "keywords": ["internal energy", "first law", "work done", "heat", "specific heat capacity", "latent heat", "thermodynamics"]
+    },
+    {
+      "id": "17",
+      "section": "A2",
+      "name": "Oscillations",
+      "keywords": ["oscillation", "simple harmonic motion", "amplitude", "period", "frequency", "resonance", "damping", "displacement"]
+    },
+    {
+      "id": "18",
+      "section": "A2",
+      "name": "Electric fields",
+      "keywords": ["electric field", "field strength", "electric potential", "point charge", "uniform field", "Coulomb", "charge"]
+    },
+    {
+      "id": "19",
+      "section": "A2",
+      "name": "Capacitance",
+      "keywords": ["capacitor", "capacitance", "charge", "potential difference", "energy stored", "time constant", "discharge"]
+    },
+    {
+      "id": "20",
+      "section": "A2",
+      "name": "Magnetic fields",
+      "keywords": ["magnetic field", "magnetic flux density", "flux", "flux linkage", "force on a wire", "charged particle", "Hall effect", "electromagnetic induction"]
+    },
+    {
+      "id": "21",
+      "section": "A2",
+      "name": "Alternating currents",
+      "keywords": ["alternating current", "rms", "peak", "frequency", "transformer", "rectification", "e.m.f."]
+    },
+    {
+      "id": "22",
+      "section": "A2",
+      "name": "Quantum physics",
+      "keywords": ["photon", "quantum", "photoelectric effect", "work function", "threshold frequency", "de Broglie", "wave-particle", "energy level"]
+    },
+    {
+      "id": "23",
+      "section": "A2",
+      "name": "Nuclear physics",
+      "keywords": ["nucleus", "binding energy", "mass defect", "radioactive decay", "alpha", "beta", "gamma", "half-life", "activity"]
+    },
+    {
+      "id": "24",
+      "section": "A2",
+      "name": "Medical physics",
+      "keywords": ["medical", "X-ray", "ultrasound", "acoustic impedance", "attenuation", "scan", "Doppler"]
+    },
+    {
+      "id": "25",
+      "section": "A2",
+      "name": "Astronomy and cosmology",
+      "keywords": ["astronomy", "cosmology", "Hubble", "redshift", "universe", "galaxy", "distance", "standard candle", "Big Bang"]
+    }
+  ]
+}
